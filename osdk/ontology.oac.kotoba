@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-society6
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.society6cofogwellbecoming.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-society6")
+  (:iri-base "https://itonami.cloud/ns/society6-cofog-well-becoming#")
+
+  (class :society6-cofog-well-becoming/ServiceCatalogueEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:society6-cofog-well-becoming/DomainGovernedArtifact])
+    (:primary-key :society6-cofog-well-becoming/entityId)
+    (:required [:society6-cofog-well-becoming/entityId :society6-cofog-well-becoming/cofogCode :society6-cofog-well-becoming/serviceTitle :society6-cofog-well-becoming/isicRev5Code :society6-cofog-well-becoming/serviceDescription :society6-cofog-well-becoming/catalogueStatus :society6-cofog-well-becoming/lastUpdated])
+    (:invariant "cofogCode must match the pattern ^[0-9]{2}'.[0-9]{2}$ and isicRev5Code must be a valid ISIC Rev.5 code.")
+    (:meaning "governedArtifact"))
+
+  (class :society6-cofog-well-becoming/WellBecomingLadder
+    (:extends [:kotoba/Resource])
+    (:implements [:society6-cofog-well-becoming/DomainGovernedArtifact])
+    (:primary-key :society6-cofog-well-becoming/entityId)
+    (:required [:society6-cofog-well-becoming/entityId :society6-cofog-well-becoming/ladderName :society6-cofog-well-becoming/axisCount :society6-cofog-well-becoming/currentLevel :society6-cofog-well-becoming/compositeScore :society6-cofog-well-becoming/lastAssessed])
+    (:invariant "axisCount must equal 5 and compositeScore must be in range [0.0, 10.0].")
+    (:meaning "scoredLadder"))
+
+  (class :society6-cofog-well-becoming/BecomingAxis
+    (:extends [:kotoba/Resource])
+    (:implements [:society6-cofog-well-becoming/DomainGovernedArtifact])
+    (:primary-key :society6-cofog-well-becoming/entityId)
+    (:required [:society6-cofog-well-becoming/entityId :society6-cofog-well-becoming/axisName :society6-cofog-well-becoming/axisScore :society6-cofog-well-becoming/axisWeight :society6-cofog-well-becoming/narrative :society6-cofog-well-becoming/isBlocking])
+    (:invariant "axisScore must be in range [0.0, 10.0] and axisWeight must be in range [0.0, 1.0]; sum of all axisWeights for a ladder must equal 1.0.")
+    (:meaning "scoringAxis"))
+
+  (class :society6-cofog-well-becoming/Society6Actor
+    (:extends [:kotoba/Resource])
+    (:implements [:society6-cofog-well-becoming/DomainGovernedArtifact])
+    (:primary-key :society6-cofog-well-becoming/entityId)
+    (:required [:society6-cofog-well-becoming/entityId :society6-cofog-well-becoming/actorHandle :society6-cofog-well-becoming/displayName :society6-cofog-well-becoming/deploymentIdentity :society6-cofog-well-becoming/isActive :society6-cofog-well-becoming/registeredAt])
+    (:invariant "actorHandle must match the pattern ^[a-z0-9-]+/[a-z0-9-]+$ and deploymentIdentity must be a valid domain name.")
+    (:meaning "platformActor"))
+
+  (class :society6-cofog-well-becoming/ArtifactTree
+    (:extends [:kotoba/Resource])
+    (:implements [:society6-cofog-well-becoming/DomainGovernedArtifact])
+    (:primary-key :society6-cofog-well-becoming/entityId)
+    (:required [:society6-cofog-well-becoming/entityId :society6-cofog-well-becoming/treePath :society6-cofog-well-becoming/language :society6-cofog-well-becoming/isExecutable :society6-cofog-well-becoming/testCount :society6-cofog-well-becoming/lastMigration])
+    (:invariant "treePath must be a valid relative path and testCount must be >= 0.")
+    (:meaning "sourceTree"))
+
+  (class :society6-cofog-well-becoming/KotodamaRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:society6-cofog-well-becoming/DomainGovernedArtifact])
+    (:primary-key :society6-cofog-well-becoming/entityId)
+    (:required [:society6-cofog-well-becoming/entityId :society6-cofog-well-becoming/registryVersion :society6-cofog-well-becoming/schemaHash :society6-cofog-well-becoming/entryCount :society6-cofog-well-becoming/lastSynced :society6-cofog-well-becoming/isValid])
+    (:invariant "registryVersion must be valid semver and schemaHash must be a 64-character hex string.")
+    (:meaning "typedRegistry"))
+
+  (relation :society6-cofog-well-becoming/catalogueEntryBelongsToLadder
+    (:from :society6-cofog-well-becoming/ServiceCatalogueEntry)
+    (:to :society6-cofog-well-becoming/WellBecomingLadder)
+    (:foreign-key :society6-cofog-well-becoming/entityId))
+
+  (relation :society6-cofog-well-becoming/ladderContainsAxis
+    (:from :society6-cofog-well-becoming/WellBecomingLadder)
+    (:to :society6-cofog-well-becoming/BecomingAxis)
+    (:foreign-key :society6-cofog-well-becoming/entityId))
+
+  (relation :society6-cofog-well-becoming/actorOwnsCatalogue
+    (:from :society6-cofog-well-becoming/Society6Actor)
+    (:to :society6-cofog-well-becoming/ServiceCatalogueEntry)
+    (:foreign-key :society6-cofog-well-becoming/entityId))
+
+  (relation :society6-cofog-well-becoming/actorMaintainsTree
+    (:from :society6-cofog-well-becoming/Society6Actor)
+    (:to :society6-cofog-well-becoming/ArtifactTree)
+    (:foreign-key :society6-cofog-well-becoming/entityId))
+
+  (relation :society6-cofog-well-becoming/registryTracksEntry
+    (:from :society6-cofog-well-becoming/KotodamaRegistry)
+    (:to :society6-cofog-well-becoming/ServiceCatalogueEntry)
+    (:foreign-key :society6-cofog-well-becoming/entityId))
+
+  (action :society6-cofog-well-becoming/publish-catalogue-entry
+    (:target :society6-cofog-well-becoming/ServiceCatalogueEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a draft catalogue entry to published status, making it visible in the Society6 service catalogue."))
+
+  (action :society6-cofog-well-becoming/assess-becoming-ladder
+    (:target :society6-cofog-well-becoming/WellBecomingLadder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a full five-axis assessment, updating axis scores and the composite well-becoming score."))
+
+  (action :society6-cofog-well-becoming/promote-ladder-level
+    (:target :society6-cofog-well-becoming/WellBecomingLadder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advance the ladder to the next dan/kyu level if all non-blocking axes meet threshold."))
+
+  (action :society6-cofog-well-becoming/register-artifact-tree
+    (:target :society6-cofog-well-becoming/ArtifactTree)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new artifact tree in the ontology with language, executability, and test metadata."))
+
+  (action :society6-cofog-well-becoming/sync-kotodama-registry
+    (:target :society6-cofog-well-becoming/KotodamaRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Synchronize the Kotodama S-form registry with the current state of catalogue entries and ladder assessments."))
+
+)
