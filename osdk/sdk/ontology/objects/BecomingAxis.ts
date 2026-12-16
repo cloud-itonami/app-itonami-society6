@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { KotodamaRegistry } from './KotodamaRegistry.js';
 import type { WellBecomingLadder } from './WellBecomingLadder.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,20 +19,24 @@ import type {
 export namespace BecomingAxis {
   export type PropertyKeys =
     | 'axisName'
-    | 'axisScore'
     | 'axisWeight'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
-    | 'narrative'
+    | 'lastCalibratedAt'
+    | 'maxScore'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scoringCriteria'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly axes: $SingleLinkAccessor<WellBecomingLadder>;
+    readonly assessingLadder: $SingleLinkAccessor<WellBecomingLadder>;
+    readonly definingRegistry: $SingleLinkAccessor<KotodamaRegistry>;
   }
 
   export interface Props {
@@ -44,15 +49,15 @@ export namespace BecomingAxis {
     /**
      *   property status: active
      *
-     *   display name: 'AxisScore'
-     */
-    readonly axisScore: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'AxisWeight'
      */
     readonly axisWeight: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +91,33 @@ export namespace BecomingAxis {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'LastCalibratedAt'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly lastCalibratedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Narrative'
+     *   display name: 'MaxScore'
      */
-    readonly narrative: $PropType['string'] | undefined;
+    readonly maxScore: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScoringCriteria'
+     */
+    readonly scoringCriteria: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +160,8 @@ export interface BecomingAxis extends $ObjectTypeDefinition {
     strictProps: BecomingAxis.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BecomingAxis';
-    description: 'One of the five scoring axes within a well-becoming ladder, each with its own score and narrative.';
-    displayName: 'Well-Becoming Axis';
+    description: 'A single axis within the five-axis well-becoming scoring framework, defining a dimension of growth assessment.';
+    displayName: 'Becoming Axis';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +169,14 @@ export interface BecomingAxis extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      axes: $ObjectMetadata.Link<WellBecomingLadder, false>;
+      assessingLadder: $ObjectMetadata.Link<WellBecomingLadder, false>;
+      definingRegistry: $ObjectMetadata.Link<KotodamaRegistry, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +191,15 @@ export interface BecomingAxis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AxisScore'
-       */
-      axisScore: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'AxisWeight'
        */
       axisWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +233,33 @@ export interface BecomingAxis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'LastCalibratedAt'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastCalibratedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Narrative'
+       *   display name: 'MaxScore'
        */
-      narrative: $PropertyDef<'string', 'nullable', 'single'>;
+      maxScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScoringCriteria'
+       */
+      scoringCriteria: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerArtifactTree {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,35 +47,35 @@ export namespace registerArtifactTree {
       nullable: false;
       type: 'string';
     };
-    isExecutable: {
-      displayName: 'IsExecutable';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    language: {
-      displayName: 'Language';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    lastMigration: {
-      displayName: 'LastMigration';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
-    testCount: {
-      displayName: 'TestCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    treePath: {
-      displayName: 'TreePath';
+    statusLabel: {
+      displayName: 'StatusLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    treeDepth: {
+      displayName: 'TreeDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +92,11 @@ export namespace registerArtifactTree {
   };
 
   /**
-   * Register a new artifact tree in the ontology with language, executability, and test metadata.
+   * Registers a new artifact tree in the ontology with validation digest and execution mode configuration.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +107,15 @@ export namespace registerArtifactTree {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isExecutable: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly language: ActionParam.PrimitiveType<'string'>;
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly lastMigration?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly testCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly treePath: ActionParam.PrimitiveType<'string'>;
+    readonly treeDepth: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace registerArtifactTree {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new artifact tree in the ontology with language, executability, and test metadata.
+     * Registers a new artifact tree in the ontology with validation digest and execution mode configuration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerArtifactTree.Params,
@@ -132,29 +140,30 @@ export namespace registerArtifactTree {
 }
 
 /**
- * Register a new artifact tree in the ontology with language, executability, and test metadata.
+ * Registers a new artifact tree in the ontology with validation digest and execution mode configuration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isExecutable
- * @param {ActionParam.PrimitiveType<"string">} language
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastMigration]
- * @param {ActionParam.PrimitiveType<"integer">} [testCount]
- * @param {ActionParam.PrimitiveType<"string">} treePath
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
+ * @param {ActionParam.PrimitiveType<"integer">} treeDepth
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerArtifactTree extends ActionDefinition<registerArtifactTree.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerArtifactTree';
-    description: 'Register a new artifact tree in the ontology with language, executability, and test metadata.';
+    description: 'Registers a new artifact tree in the ontology with validation digest and execution mode configuration.';
     displayName: 'Register Artifact Tree';
     modifiedEntities: {
       ArtifactTree: {

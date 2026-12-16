@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteLadderLevel {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    axisCount: {
-      displayName: 'AxisCount';
+    assessmentDate: {
+      displayName: 'AssessmentDate';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
     };
-    compositeScore: {
-      displayName: 'CompositeScore';
+    axisScores: {
+      displayName: 'AxisScores';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -33,7 +39,7 @@ export namespace promoteLadderLevel {
       displayName: 'CurrentLevel';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,17 +65,29 @@ export namespace promoteLadderLevel {
       nullable: false;
       type: 'string';
     };
-    ladderName: {
-      displayName: 'LadderName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    lastAssessed: {
-      displayName: 'LastAssessed';
+    isPromotable: {
+      displayName: 'IsPromotable';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
+    };
+    nextPromotionThreshold: {
+      displayName: 'NextPromotionThreshold';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +104,18 @@ export namespace promoteLadderLevel {
   };
 
   /**
-   * Advance the ladder to the next dan/kyu level if all non-blocking axes meet threshold.
+   * Advances the current level of a well-becoming ladder when composite score meets the promotion threshold.
    */
   export interface Params {
-    readonly axisCount: ActionParam.PrimitiveType<'integer'>;
+    readonly assessmentDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly compositeScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly axisScores: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly currentLevel: ActionParam.PrimitiveType<'string'>;
+    readonly currentLevel: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +125,13 @@ export namespace promoteLadderLevel {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ladderName: ActionParam.PrimitiveType<'string'>;
+    readonly isPromotable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastAssessed?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly nextPromotionThreshold?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace promoteLadderLevel {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Advance the ladder to the next dan/kyu level if all non-blocking axes meet threshold.
+     * Advances the current level of a well-becoming ladder when composite score meets the promotion threshold.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteLadderLevel.Params,
@@ -132,29 +156,32 @@ export namespace promoteLadderLevel {
 }
 
 /**
- * Advance the ladder to the next dan/kyu level if all non-blocking axes meet threshold.
+ * Advances the current level of a well-becoming ladder when composite score meets the promotion threshold.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} axisCount
- * @param {ActionParam.PrimitiveType<"double">} [compositeScore]
+ * @param {ActionParam.PrimitiveType<"timestamp">} assessmentDate
+ * @param {ActionParam.PrimitiveType<"string">} axisScores
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} currentLevel
+ * @param {ActionParam.PrimitiveType<"integer">} currentLevel
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} ladderName
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastAssessed]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPromotable]
+ * @param {ActionParam.PrimitiveType<"double">} [nextPromotionThreshold]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteLadderLevel extends ActionDefinition<promoteLadderLevel.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteLadderLevel';
-    description: 'Advance the ladder to the next dan/kyu level if all non-blocking axes meet threshold.';
+    description: 'Advances the current level of a well-becoming ladder when composite score meets the promotion threshold.';
     displayName: 'Promote Ladder Level';
     modifiedEntities: {
       WellBecomingLadder: {

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-society6 under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objServiceCatalogueEntry = defineObject({
   apiName: "ServiceCatalogueEntry",
   displayName: "COFOG Service Catalogue Entry",
   pluralDisplayName: "COFOG Service Catalogue Entrys",
-  description: "A single government service classified under the UN COFOG taxonomy, registered in the Society6 catalogue.",
+  description: "A single entry in the COFOG (Classification of the Functions of Government) service catalogue, representing a government service function mapped to ISIC Rev.5 code 8411.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     cofogCode: str(),
-    serviceTitle: str(),
     isicRev5Code: str(),
+    serviceTitle: str(),
     serviceDescription: str(),
     catalogueStatus: str(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,69 +156,24 @@ export const objWellBecomingLadder = defineObject({
   apiName: "WellBecomingLadder",
   displayName: "Well-Becoming Ladder",
   pluralDisplayName: "Well-Becoming Ladders",
-  description: "A five-axis well-becoming score ladder that tracks organizational or individual growth through defined dan/kyu levels.",
+  description: "A five-axis well-becoming scoring ladder used to assess and track organizational or individual growth trajectories within the Society6 framework.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    ladderName: str(),
-    axisCount: int(),
-    currentLevel: str(),
-    compositeScore: dbl(),
-    lastAssessed: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objBecomingAxis = defineObject({
-  apiName: "BecomingAxis",
-  displayName: "Well-Becoming Axis",
-  pluralDisplayName: "Well-Becoming Axises",
-  description: "One of the five scoring axes within a well-becoming ladder, each with its own score and narrative.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    axisName: str(),
-    axisScore: dbl(),
-    axisWeight: dbl(),
-    narrative: str(),
-    isBlocking: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSociety6Actor = defineObject({
-  apiName: "Society6Actor",
-  displayName: "Society6 Actor",
-  pluralDisplayName: "Society6 Actors",
-  description: "An actor entity within the cloud-itonami platform that owns or operates Society6 resources.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    actorHandle: str(),
-    displayName: str(),
-    deploymentIdentity: str(),
-    isActive: bool(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    currentLevel: int(),
+    axisScores: str(),
+    assessmentDate: ts(),
+    isPromotable: bool(),
+    nextPromotionThreshold: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,21 +183,22 @@ export const objArtifactTree = defineObject({
   apiName: "ArtifactTree",
   displayName: "Artifact Tree",
   pluralDisplayName: "Artifact Trees",
-  description: "A logical tree within the repository containing source files, tests, and build artifacts.",
+  description: "A hierarchical tree of governed artifacts registered within the Society6 ontology, tracking provenance and validation state.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    treePath: str(),
-    language: str(),
-    isExecutable: bool(),
-    testCount: int(),
-    lastMigration: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    treeDepth: int(),
+    registeredAt: ts(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,21 +208,78 @@ export const objKotodamaRegistry = defineObject({
   apiName: "KotodamaRegistry",
   displayName: "Kotodama Registry",
   pluralDisplayName: "Kotodama Registrys",
-  description: "The Kotodama S-form registry that maps COFOG catalogue entries and well-becoming scores to typed ontology objects.",
+  description: "Central registry of kotodama S-form concepts and their validation state, serving as the authoritative source for domain vocabulary.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    conceptName: str(),
     registryVersion: str(),
-    schemaHash: str(),
-    entryCount: int(),
-    lastSynced: ts(),
-    isValid: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    syncStatus: str(),
+    lastSyncedAt: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSociety6Actor = defineObject({
+  apiName: "Society6Actor",
+  displayName: "Society6 Actor",
+  pluralDisplayName: "Society6 Actors",
+  description: "An actor entity within the Society6 platform, representing a participant or operator with governance responsibilities.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    actorName: str(),
+    actorRole: str(),
+    deploymentIdentity: str(),
+    accountCreatedAt: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objBecomingAxis = defineObject({
+  apiName: "BecomingAxis",
+  displayName: "Becoming Axis",
+  pluralDisplayName: "Becoming Axises",
+  description: "A single axis within the five-axis well-becoming scoring framework, defining a dimension of growth assessment.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    axisName: str(),
+    axisWeight: dbl(),
+    scoringCriteria: str(),
+    maxScore: int(),
+    lastCalibratedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -230,9 +290,9 @@ export const linkCatalogueEntryBelongsToLadder = defineLink({
   one: {
     object: objServiceCatalogueEntry,
     metadata: {
-      apiName: "ladder",
-      displayName: "ladder",
-      pluralDisplayName: "ladder",
+      apiName: "ladderAssessments",
+      displayName: "ladderAssessments",
+      pluralDisplayName: "ladderAssessments",
       visibility: "NORMAL",
     },
   },
@@ -248,109 +308,155 @@ export const linkCatalogueEntryBelongsToLadder = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkLadderContainsAxis = defineLink({
-  apiName: "ladderContainsAxis",
+export const linkArtifactTreeContainsCatalogueEntry = defineLink({
+  apiName: "artifactTreeContainsCatalogueEntry",
   one: {
-    object: objWellBecomingLadder,
+    object: objArtifactTree,
     metadata: {
-      apiName: "ladder",
-      displayName: "ladder",
-      pluralDisplayName: "ladder",
+      apiName: "containedEntries",
+      displayName: "containedEntries",
+      pluralDisplayName: "containedEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objServiceCatalogueEntry,
+    metadata: {
+      apiName: "parentTree",
+      displayName: "parentTree",
+      pluralDisplayName: "parentTree",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkKotodamaRegistryDefinesBecomingAxis = defineLink({
+  apiName: "kotodamaRegistryDefinesBecomingAxis",
+  one: {
+    object: objKotodamaRegistry,
+    metadata: {
+      apiName: "definedAxes",
+      displayName: "definedAxes",
+      pluralDisplayName: "definedAxes",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objBecomingAxis,
     metadata: {
-      apiName: "axes",
-      displayName: "axes",
-      pluralDisplayName: "axes",
+      apiName: "definingRegistry",
+      displayName: "definingRegistry",
+      pluralDisplayName: "definingRegistry",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkActorOwnsCatalogue = defineLink({
-  apiName: "actorOwnsCatalogue",
+export const linkSociety6ActorManagesArtifactTree = defineLink({
+  apiName: "society6ActorManagesArtifactTree",
   one: {
     object: objSociety6Actor,
     metadata: {
-      apiName: "owner",
-      displayName: "owner",
-      pluralDisplayName: "owner",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objServiceCatalogueEntry,
-    metadata: {
-      apiName: "ownedEntries",
-      displayName: "ownedEntries",
-      pluralDisplayName: "ownedEntries",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkActorMaintainsTree = defineLink({
-  apiName: "actorMaintainsTree",
-  one: {
-    object: objSociety6Actor,
-    metadata: {
-      apiName: "maintainer",
-      displayName: "maintainer",
-      pluralDisplayName: "maintainer",
+      apiName: "managedTrees",
+      displayName: "managedTrees",
+      pluralDisplayName: "managedTrees",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objArtifactTree,
     metadata: {
-      apiName: "maintainedTrees",
-      displayName: "maintainedTrees",
-      pluralDisplayName: "maintainedTrees",
+      apiName: "managingActor",
+      displayName: "managingActor",
+      pluralDisplayName: "managingActor",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegistryTracksEntry = defineLink({
-  apiName: "registryTracksEntry",
+export const linkWellBecomingLadderAssessesBecomingAxis = defineLink({
+  apiName: "wellBecomingLadderAssessesBecomingAxis",
   one: {
-    object: objKotodamaRegistry,
+    object: objWellBecomingLadder,
     metadata: {
-      apiName: "registry",
-      displayName: "registry",
-      pluralDisplayName: "registry",
+      apiName: "assessedAxes",
+      displayName: "assessedAxes",
+      pluralDisplayName: "assessedAxes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBecomingAxis,
+    metadata: {
+      apiName: "assessingLadder",
+      displayName: "assessingLadder",
+      pluralDisplayName: "assessingLadder",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "society6CogogWellBecomingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "society6CogogWellBecomingGovernedRecords",
+      displayName: "society6CogogWellBecomingGovernedRecords",
+      pluralDisplayName: "society6CogogWellBecomingGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objServiceCatalogueEntry,
     metadata: {
-      apiName: "trackedEntries",
-      displayName: "trackedEntries",
-      pluralDisplayName: "trackedEntries",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionPublishCatalogueEntry = defineCreateObjectAction({
-  objectType: objServiceCatalogueEntry,
-  apiName: "publish-catalogue-entry",
-  displayName: "Publish Catalogue Entry",
-  description: "Transition a draft catalogue entry to published status, making it visible in the Society6 service catalogue.",
+export const linkToCanonicalParent = defineLink({
+  apiName: "society6CogogWellBecomingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "society6CogogWellBecomingDomainItems",
+      displayName: "society6CogogWellBecomingDomainItems",
+      pluralDisplayName: "society6CogogWellBecomingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objServiceCatalogueEntry,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterArtifactTree = defineCreateObjectAction({
+  objectType: objArtifactTree,
+  apiName: "register-artifact-tree",
+  displayName: "Register Artifact Tree",
+  description: "Registers a new artifact tree in the ontology with validation digest and execution mode configuration.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    cofogCode: reqStr(),
-    serviceTitle: reqStr(),
-    isicRev5Code: reqStr(),
+    treeDepth: reqInt(),
+    registeredAt: reqTs(),
+    statusLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,17 +465,17 @@ export const actionPublishCatalogueEntry = defineCreateObjectAction({
   },
 });
 
-export const actionAssessBecomingLadder = defineCreateObjectAction({
-  objectType: objWellBecomingLadder,
-  apiName: "assess-becoming-ladder",
-  displayName: "Assess Well-Becoming Ladder",
-  description: "Run a full five-axis assessment, updating axis scores and the composite well-becoming score.",
+export const actionPublishCatalogueEntry = defineCreateObjectAction({
+  objectType: objServiceCatalogueEntry,
+  apiName: "publish-catalogue-entry",
+  displayName: "Publish Catalogue Entry",
+  description: "Transitions a COFOG service catalogue entry from draft or review status to published.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    ladderName: reqStr(),
-    axisCount: reqInt(),
-    currentLevel: reqStr(),
+    cofogCode: reqStr(),
+    isicRev5Code: reqStr(),
+    serviceTitle: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -382,13 +488,13 @@ export const actionPromoteLadderLevel = defineCreateObjectAction({
   objectType: objWellBecomingLadder,
   apiName: "promote-ladder-level",
   displayName: "Promote Ladder Level",
-  description: "Advance the ladder to the next dan/kyu level if all non-blocking axes meet threshold.",
+  description: "Advances the current level of a well-becoming ladder when composite score meets the promotion threshold.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    ladderName: reqStr(),
-    axisCount: reqInt(),
-    currentLevel: reqStr(),
+    currentLevel: reqInt(),
+    axisScores: reqStr(),
+    assessmentDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,17 +503,17 @@ export const actionPromoteLadderLevel = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterArtifactTree = defineCreateObjectAction({
-  objectType: objArtifactTree,
-  apiName: "register-artifact-tree",
-  displayName: "Register Artifact Tree",
-  description: "Register a new artifact tree in the ontology with language, executability, and test metadata.",
+export const actionAssessBecomingLadder = defineCreateObjectAction({
+  objectType: objWellBecomingLadder,
+  apiName: "assess-becoming-ladder",
+  displayName: "Assess Becoming Ladder",
+  description: "Performs a new five-axis assessment of a well-becoming ladder, updating axis scores and promotion eligibility.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    treePath: reqStr(),
-    language: reqStr(),
-    isExecutable: reqBool(),
+    currentLevel: reqInt(),
+    axisScores: reqStr(),
+    assessmentDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +526,13 @@ export const actionSyncKotodamaRegistry = defineCreateObjectAction({
   objectType: objKotodamaRegistry,
   apiName: "sync-kotodama-registry",
   displayName: "Sync Kotodama Registry",
-  description: "Synchronize the Kotodama S-form registry with the current state of catalogue entries and ladder assessments.",
+  description: "Synchronizes the kotodama registry with the TypeScript kotodama package to ensure concept consistency.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    conceptName: reqStr(),
     registryVersion: reqStr(),
-    schemaHash: reqStr(),
-    entryCount: reqInt(),
+    syncStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

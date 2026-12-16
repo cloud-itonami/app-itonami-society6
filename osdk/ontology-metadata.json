@@ -2,8 +2,8 @@
   "actionTypes": {
     "assess-becoming-ladder": {
       "apiName": "assess-becoming-ladder",
-      "description": "Run a full five-axis assessment, updating axis scores and the composite well-becoming score.",
-      "displayName": "Assess Well-Becoming Ladder",
+      "description": "Performs a new five-axis assessment of a well-becoming ladder, updating axis scores and promotion eligibility.",
+      "displayName": "Assess Becoming Ladder",
       "operations": [
         {
           "objectTypeApiName": "WellBecomingLadder",
@@ -11,21 +11,30 @@
         }
       ],
       "parameters": {
-        "axisCount": {
+        "assessmentDate": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "AxisCount",
+          "displayName": "AssessmentDate",
           "required": true,
           "typeClasses": []
         },
-        "compositeScore": {
+        "axisScores": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompositeScore",
+          "displayName": "AxisScores",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -40,7 +49,7 @@
         },
         "currentLevel": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
           "displayName": "CurrentLevel",
@@ -127,21 +136,39 @@
             }
           }
         },
-        "ladderName": {
+        "isPromotable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPromotable",
+          "required": false,
+          "typeClasses": []
+        },
+        "nextPromotionThreshold": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "NextPromotionThreshold",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LadderName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "lastAssessed": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastAssessed",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "promote-ladder-level": {
       "apiName": "promote-ladder-level",
-      "description": "Advance the ladder to the next dan/kyu level if all non-blocking axes meet threshold.",
+      "description": "Advances the current level of a well-becoming ladder when composite score meets the promotion threshold.",
       "displayName": "Promote Ladder Level",
       "operations": [
         {
@@ -178,21 +205,30 @@
         }
       ],
       "parameters": {
-        "axisCount": {
+        "assessmentDate": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "AxisCount",
+          "displayName": "AssessmentDate",
           "required": true,
           "typeClasses": []
         },
-        "compositeScore": {
+        "axisScores": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompositeScore",
+          "displayName": "AxisScores",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -207,7 +243,7 @@
         },
         "currentLevel": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
           "displayName": "CurrentLevel",
@@ -294,21 +330,39 @@
             }
           }
         },
-        "ladderName": {
+        "isPromotable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPromotable",
+          "required": false,
+          "typeClasses": []
+        },
+        "nextPromotionThreshold": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "NextPromotionThreshold",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LadderName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "lastAssessed": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastAssessed",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +390,7 @@
     },
     "publish-catalogue-entry": {
       "apiName": "publish-catalogue-entry",
-      "description": "Transition a draft catalogue entry to published status, making it visible in the Society6 service catalogue.",
+      "description": "Transitions a COFOG service catalogue entry from draft or review status to published.",
       "displayName": "Publish Catalogue Entry",
       "operations": [
         {
@@ -345,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "catalogueStatus": {
           "dataType": {
             "type": "string"
@@ -461,12 +524,30 @@
           "required": true,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "lastModifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -512,7 +593,7 @@
     },
     "register-artifact-tree": {
       "apiName": "register-artifact-tree",
-      "description": "Register a new artifact tree in the ontology with language, executability, and test metadata.",
+      "description": "Registers a new artifact tree in the ontology with validation digest and execution mode configuration.",
       "displayName": "Register Artifact Tree",
       "operations": [
         {
@@ -521,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -610,48 +700,48 @@
             }
           }
         },
-        "isExecutable": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsExecutable",
-          "required": true,
-          "typeClasses": []
-        },
-        "language": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Language",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "lastMigration": {
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastMigration",
-          "required": false,
+          "displayName": "RegisteredAt",
+          "required": true,
           "typeClasses": []
         },
-        "testCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TestCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "treePath": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TreePath",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "treeDepth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TreeDepth",
           "required": true,
           "typeClasses": []
         },
@@ -679,7 +769,7 @@
     },
     "sync-kotodama-registry": {
       "apiName": "sync-kotodama-registry",
-      "description": "Synchronize the Kotodama S-form registry with the current state of catalogue entries and ladder assessments.",
+      "description": "Synchronizes the kotodama registry with the TypeScript kotodama package to ensure concept consistency.",
       "displayName": "Sync Kotodama Registry",
       "operations": [
         {
@@ -688,6 +778,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conceptName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptName",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -712,15 +820,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "entryCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EntryCount",
           "required": true,
           "typeClasses": []
         },
@@ -786,21 +885,30 @@
             }
           }
         },
-        "isValid": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsValid",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
-        "lastSynced": {
+        "lastSyncedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastSynced",
+          "displayName": "LastSyncedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -813,12 +921,21 @@
           "required": true,
           "typeClasses": []
         },
-        "schemaHash": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SchemaHash",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "syncStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SyncStatus",
           "required": true,
           "typeClasses": []
         },
@@ -847,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-society6 under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ArtifactTree": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,11 +1075,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "maintainedTrees",
+          "apiName": "containedEntries",
+          "cardinality": "MANY",
+          "displayName": "containedEntries",
+          "linkTypeRid": "ri.ArtifactTree.artifact-tree-contains-catalogue-entry.ServiceCatalogueEntry",
+          "objectTypeApiName": "ServiceCatalogueEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "managingActor",
           "cardinality": "ONE",
-          "displayName": "maintainedTrees",
+          "displayName": "managingActor",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Society6Actor.actor-maintains-tree.ArtifactTree",
+          "linkTypeRid": "ri.Society6Actor.society6-actor-manages-artifact-tree.ArtifactTree",
           "objectTypeApiName": "Society6Actor",
           "status": "ACTIVE"
         }
@@ -979,7 +1096,7 @@
         "aliases": [],
         "apiName": "ArtifactTree",
         "datasources": [],
-        "description": "A logical tree within the repository containing source files, tests, and build artifacts.",
+        "description": "A hierarchical tree of governed artifacts registered within the Society6 ontology, tracking provenance and validation state.",
         "displayName": "Artifact Tree",
         "icon": {
           "color": "#2D72D2",
@@ -989,6 +1106,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ArtifactTree.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1049,60 +1178,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isExecutable": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsExecutable",
-            "rid": "ri.ArtifactTree.isExecutable",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "language": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Language",
-            "rid": "ri.ArtifactTree.language",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ArtifactTree.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastMigration": {
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastMigration",
-            "rid": "ri.ArtifactTree.lastMigration",
+            "displayName": "RegisteredAt",
+            "rid": "ri.ArtifactTree.registeredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "testCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TestCount",
-            "rid": "ri.ArtifactTree.testCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "treePath": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TreePath",
-            "rid": "ri.ArtifactTree.treePath",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ArtifactTree.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.ArtifactTree.statusLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "treeDepth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TreeDepth",
+            "rid": "ri.ArtifactTree.treeDepth",
             "status": {
               "type": "active"
             },
@@ -1143,7 +1272,7 @@
     "BecomingAxis": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1152,11 +1281,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "axes",
+          "apiName": "definingRegistry",
           "cardinality": "ONE",
-          "displayName": "axes",
+          "displayName": "definingRegistry",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WellBecomingLadder.ladder-contains-axis.BecomingAxis",
+          "linkTypeRid": "ri.KotodamaRegistry.kotodama-registry-defines-becoming-axis.BecomingAxis",
+          "objectTypeApiName": "KotodamaRegistry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "assessingLadder",
+          "cardinality": "ONE",
+          "displayName": "assessingLadder",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WellBecomingLadder.well-becoming-ladder-assesses-becoming-axis.BecomingAxis",
           "objectTypeApiName": "WellBecomingLadder",
           "status": "ACTIVE"
         }
@@ -1165,8 +1303,8 @@
         "aliases": [],
         "apiName": "BecomingAxis",
         "datasources": [],
-        "description": "One of the five scoring axes within a well-becoming ladder, each with its own score and narrative.",
-        "displayName": "Well-Becoming Axis",
+        "description": "A single axis within the five-axis well-becoming scoring framework, defining a dimension of growth assessment.",
+        "displayName": "Becoming Axis",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1187,24 +1325,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "axisScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "AxisScore",
-            "rid": "ri.BecomingAxis.axisScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "axisWeight": {
             "dataType": {
               "type": "double"
             },
             "displayName": "AxisWeight",
             "rid": "ri.BecomingAxis.axisWeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BecomingAxis.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1271,24 +1409,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBlocking": {
+          "lastCalibratedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsBlocking",
-            "rid": "ri.BecomingAxis.isBlocking",
+            "displayName": "LastCalibratedAt",
+            "rid": "ri.BecomingAxis.lastCalibratedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "narrative": {
+          "maxScore": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MaxScore",
+            "rid": "ri.BecomingAxis.maxScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Narrative",
-            "rid": "ri.BecomingAxis.narrative",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BecomingAxis.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BecomingAxis.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scoringCriteria": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ScoringCriteria",
+            "rid": "ri.BecomingAxis.scoringCriteria",
             "status": {
               "type": "active"
             },
@@ -1329,7 +1503,7 @@
     "KotodamaRegistry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1338,11 +1512,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "registry",
+          "apiName": "definedAxes",
           "cardinality": "MANY",
-          "displayName": "registry",
-          "linkTypeRid": "ri.KotodamaRegistry.registry-tracks-entry.ServiceCatalogueEntry",
-          "objectTypeApiName": "ServiceCatalogueEntry",
+          "displayName": "definedAxes",
+          "linkTypeRid": "ri.KotodamaRegistry.kotodama-registry-defines-becoming-axis.BecomingAxis",
+          "objectTypeApiName": "BecomingAxis",
           "status": "ACTIVE"
         }
       ],
@@ -1350,7 +1524,7 @@
         "aliases": [],
         "apiName": "KotodamaRegistry",
         "datasources": [],
-        "description": "The Kotodama S-form registry that maps COFOG catalogue entries and well-becoming scores to typed ontology objects.",
+        "description": "Central registry of kotodama S-form concepts and their validation state, serving as the authoritative source for domain vocabulary.",
         "displayName": "Kotodama Registry",
         "icon": {
           "color": "#2D72D2",
@@ -1360,6 +1534,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotodamaRegistry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptName",
+            "rid": "ri.KotodamaRegistry.conceptName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1396,18 +1594,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EntryCount",
-            "rid": "ri.KotodamaRegistry.entryCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1432,24 +1618,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isValid": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsValid",
-            "rid": "ri.KotodamaRegistry.isValid",
+            "displayName": "IsActive",
+            "rid": "ri.KotodamaRegistry.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSynced": {
+          "lastSyncedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastSynced",
-            "rid": "ri.KotodamaRegistry.lastSynced",
+            "displayName": "LastSyncedAt",
+            "rid": "ri.KotodamaRegistry.lastSyncedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotodamaRegistry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1468,12 +1666,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "schemaHash": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SchemaHash",
-            "rid": "ri.KotodamaRegistry.schemaHash",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotodamaRegistry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SyncStatus",
+            "rid": "ri.KotodamaRegistry.syncStatus",
             "status": {
               "type": "active"
             },
@@ -1514,7 +1724,7 @@
     "ServiceCatalogueEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1523,29 +1733,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "ladder",
+          "apiName": "ladderAssessments",
           "cardinality": "MANY",
-          "displayName": "ladder",
+          "displayName": "ladderAssessments",
           "linkTypeRid": "ri.ServiceCatalogueEntry.catalogue-entry-belongs-to-ladder.WellBecomingLadder",
           "objectTypeApiName": "WellBecomingLadder",
           "status": "ACTIVE"
         },
         {
-          "apiName": "ownedEntries",
+          "apiName": "parentTree",
           "cardinality": "ONE",
-          "displayName": "ownedEntries",
+          "displayName": "parentTree",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Society6Actor.actor-owns-catalogue.ServiceCatalogueEntry",
-          "objectTypeApiName": "Society6Actor",
+          "linkTypeRid": "ri.ArtifactTree.artifact-tree-contains-catalogue-entry.ServiceCatalogueEntry",
+          "objectTypeApiName": "ArtifactTree",
           "status": "ACTIVE"
         },
         {
-          "apiName": "trackedEntries",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "trackedEntries",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotodamaRegistry.registry-tracks-entry.ServiceCatalogueEntry",
-          "objectTypeApiName": "KotodamaRegistry",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.society6-cogog-well-becoming-to-repository-anchor.ServiceCatalogueEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.society6-cogog-well-becoming-to-canonical-parent.ServiceCatalogueEntry",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1553,7 +1772,7 @@
         "aliases": [],
         "apiName": "ServiceCatalogueEntry",
         "datasources": [],
-        "description": "A single government service classified under the UN COFOG taxonomy, registered in the Society6 catalogue.",
+        "description": "A single entry in the COFOG (Classification of the Functions of Government) service catalogue, representing a government service function mapped to ISIC Rev.5 code 8411.",
         "displayName": "COFOG Service Catalogue Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1563,6 +1782,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ServiceCatalogueEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "catalogueStatus": {
             "dataType": {
               "type": "string"
@@ -1659,12 +1890,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "lastModifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.ServiceCatalogueEntry.lastUpdated",
+            "displayName": "LastModifiedAt",
+            "rid": "ri.ServiceCatalogueEntry.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ServiceCatalogueEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ServiceCatalogueEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1729,7 +1984,7 @@
     "Society6Actor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1738,18 +1993,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "owner",
+          "apiName": "managedTrees",
           "cardinality": "MANY",
-          "displayName": "owner",
-          "linkTypeRid": "ri.Society6Actor.actor-owns-catalogue.ServiceCatalogueEntry",
-          "objectTypeApiName": "ServiceCatalogueEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "maintainer",
-          "cardinality": "MANY",
-          "displayName": "maintainer",
-          "linkTypeRid": "ri.Society6Actor.actor-maintains-tree.ArtifactTree",
+          "displayName": "managedTrees",
+          "linkTypeRid": "ri.Society6Actor.society6-actor-manages-artifact-tree.ArtifactTree",
           "objectTypeApiName": "ArtifactTree",
           "status": "ACTIVE"
         }
@@ -1758,7 +2005,7 @@
         "aliases": [],
         "apiName": "Society6Actor",
         "datasources": [],
-        "description": "An actor entity within the cloud-itonami platform that owns or operates Society6 resources.",
+        "description": "An actor entity within the Society6 platform, representing a participant or operator with governance responsibilities.",
         "displayName": "Society6 Actor",
         "icon": {
           "color": "#2D72D2",
@@ -1768,12 +2015,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "actorHandle": {
+          "accountCreatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AccountCreatedAt",
+            "rid": "ri.Society6Actor.accountCreatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "actorName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorHandle",
-            "rid": "ri.Society6Actor.actorHandle",
+            "displayName": "ActorName",
+            "rid": "ri.Society6Actor.actorName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "actorRole": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorRole",
+            "rid": "ri.Society6Actor.actorRole",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Society6Actor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1798,18 +2081,6 @@
             },
             "displayName": "DeploymentIdentity",
             "rid": "ri.Society6Actor.deploymentIdentity",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "displayName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisplayName",
-            "rid": "ri.Society6Actor.displayName",
             "status": {
               "type": "active"
             },
@@ -1876,12 +2147,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.Society6Actor.registeredAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Society6Actor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Society6Actor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1922,7 +2205,7 @@
     "WellBecomingLadder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1940,10 +2223,10 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "ladder",
+          "apiName": "assessedAxes",
           "cardinality": "MANY",
-          "displayName": "ladder",
-          "linkTypeRid": "ri.WellBecomingLadder.ladder-contains-axis.BecomingAxis",
+          "displayName": "assessedAxes",
+          "linkTypeRid": "ri.WellBecomingLadder.well-becoming-ladder-assesses-becoming-axis.BecomingAxis",
           "objectTypeApiName": "BecomingAxis",
           "status": "ACTIVE"
         }
@@ -1952,7 +2235,7 @@
         "aliases": [],
         "apiName": "WellBecomingLadder",
         "datasources": [],
-        "description": "A five-axis well-becoming score ladder that tracks organizational or individual growth through defined dan/kyu levels.",
+        "description": "A five-axis well-becoming scoring ladder used to assess and track organizational or individual growth trajectories within the Society6 framework.",
         "displayName": "Well-Becoming Ladder",
         "icon": {
           "color": "#2D72D2",
@@ -1962,24 +2245,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "axisCount": {
+          "assessmentDate": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "AxisCount",
-            "rid": "ri.WellBecomingLadder.axisCount",
+            "displayName": "AssessmentDate",
+            "rid": "ri.WellBecomingLadder.assessmentDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "compositeScore": {
+          "axisScores": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CompositeScore",
-            "rid": "ri.WellBecomingLadder.compositeScore",
+            "displayName": "AxisScores",
+            "rid": "ri.WellBecomingLadder.axisScores",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WellBecomingLadder.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2000,7 +2295,7 @@
           },
           "currentLevel": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
             "displayName": "CurrentLevel",
             "rid": "ri.WellBecomingLadder.currentLevel",
@@ -2058,24 +2353,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ladderName": {
+          "isPromotable": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "LadderName",
-            "rid": "ri.WellBecomingLadder.ladderName",
+            "displayName": "IsPromotable",
+            "rid": "ri.WellBecomingLadder.isPromotable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastAssessed": {
+          "nextPromotionThreshold": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "LastAssessed",
-            "rid": "ri.WellBecomingLadder.lastAssessed",
+            "displayName": "NextPromotionThreshold",
+            "rid": "ri.WellBecomingLadder.nextPromotionThreshold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WellBecomingLadder.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WellBecomingLadder.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2112,54 +2431,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "society6CogogWellBecomingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "society6CogogWellBecomingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.society6-cogog-well-becoming-to-repository-anchor.ServiceCatalogueEntry",
+          "objectTypeApiName": "ServiceCatalogueEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "society6CogogWellBecomingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "society6CogogWellBecomingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.society6-cogog-well-becoming-to-canonical-parent.ServiceCatalogueEntry",
+          "objectTypeApiName": "ServiceCatalogueEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSociety6",
-    "description": "Ontology for the Society6 government service catalogue (COFOG classification) and the five-axis well-becoming score ladder used across the cloud-itonami platform.",
+    "description": "Ontology for managing COFOG government service catalogue entries, well-becoming ladder assessments, artifact trees, kotodama registries, and society actors within the Society6 platform.",
     "displayName": "Society6 COFOG Service Catalogue & Well-Becoming Ladder",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-society6-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ServiceCatalogueEntry } from './ServiceCatalogueEntry.js';
 import type { Society6Actor } from './Society6Actor.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,24 +18,32 @@ import type {
 
 export namespace ArtifactTree {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isExecutable'
-    | 'language'
-    | 'lastMigration'
-    | 'testCount'
-    | 'treePath'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
+    | 'treeDepth'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly maintainedTrees: $SingleLinkAccessor<Society6Actor>;
+    readonly containedEntries: ServiceCatalogueEntry.ObjectSet;
+    readonly managingActor: $SingleLinkAccessor<Society6Actor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +77,33 @@ export namespace ArtifactTree {
     /**
      *   property status: active
      *
-     *   display name: 'IsExecutable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isExecutable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Language'
+     *   display name: 'RegisteredAt'
      */
-    readonly language: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMigration'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastMigration: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestCount'
+     *   display name: 'StatusLabel'
      */
-    readonly testCount: $PropType['integer'] | undefined;
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TreePath'
+     *   display name: 'TreeDepth'
      */
-    readonly treePath: $PropType['string'] | undefined;
+    readonly treeDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +146,7 @@ export interface ArtifactTree extends $ObjectTypeDefinition {
     strictProps: ArtifactTree.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ArtifactTree';
-    description: 'A logical tree within the repository containing source files, tests, and build artifacts.';
+    description: 'A hierarchical tree of governed artifacts registered within the Society6 ontology, tracking provenance and validation state.';
     displayName: 'Artifact Tree';
     icon: {
       type: 'blueprint';
@@ -146,18 +155,25 @@ export interface ArtifactTree extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      maintainedTrees: $ObjectMetadata.Link<Society6Actor, false>;
+      containedEntries: $ObjectMetadata.Link<ServiceCatalogueEntry, true>;
+      managingActor: $ObjectMetadata.Link<Society6Actor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +207,33 @@ export interface ArtifactTree extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsExecutable'
+       *   display name: 'OntologyVerificationState'
        */
-      isExecutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Language'
+       *   display name: 'RegisteredAt'
        */
-      language: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMigration'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastMigration: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestCount'
+       *   display name: 'StatusLabel'
        */
-      testCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TreePath'
+       *   display name: 'TreeDepth'
        */
-      treePath: $PropertyDef<'string', 'nullable', 'single'>;
+      treeDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
