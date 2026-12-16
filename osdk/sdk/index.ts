@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ArtifactTree,
   BecomingAxis,
+  RepositoryAnchor,
   KotodamaRegistry,
+  SekaiShushuDomain,
   ServiceCatalogueEntry,
   Society6Actor,
   WellBecomingLadder,

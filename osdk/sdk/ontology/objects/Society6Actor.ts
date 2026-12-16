@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceCatalogueEntry } from './ServiceCatalogueEntry.js';
 import type { ArtifactTree } from './ArtifactTree.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,31 +17,51 @@ import type {
 
 export namespace Society6Actor {
   export type PropertyKeys =
-    | 'actorHandle'
+    | 'accountCreatedAt'
+    | 'actorName'
+    | 'actorRole'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'deploymentIdentity'
-    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'registeredAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly maintainer: ArtifactTree.ObjectSet;
-    readonly owner: ServiceCatalogueEntry.ObjectSet;
+    readonly managedTrees: ArtifactTree.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorHandle'
+     *   display name: 'AccountCreatedAt'
      */
-    readonly actorHandle: $PropType['string'] | undefined;
+    readonly accountCreatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActorName'
+     */
+    readonly actorName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActorRole'
+     */
+    readonly actorRole: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +74,6 @@ export namespace Society6Actor {
      *   display name: 'DeploymentIdentity'
      */
     readonly deploymentIdentity: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisplayName'
-     */
-    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +107,15 @@ export namespace Society6Actor {
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface Society6Actor extends $ObjectTypeDefinition {
     strictProps: Society6Actor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Society6Actor';
-    description: 'An actor entity within the cloud-itonami platform that owns or operates Society6 resources.';
+    description: 'An actor entity within the Society6 platform, representing a participant or operator with governance responsibilities.';
     displayName: 'Society6 Actor';
     icon: {
       type: 'blueprint';
@@ -148,14 +167,13 @@ export interface Society6Actor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      maintainer: $ObjectMetadata.Link<ArtifactTree, true>;
-      owner: $ObjectMetadata.Link<ServiceCatalogueEntry, true>;
+      managedTrees: $ObjectMetadata.Link<ArtifactTree, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +182,27 @@ export interface Society6Actor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorHandle'
+       *   display name: 'AccountCreatedAt'
        */
-      actorHandle: $PropertyDef<'string', 'nullable', 'single'>;
+      accountCreatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActorName'
+       */
+      actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActorRole'
+       */
+      actorRole: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +215,6 @@ export interface Society6Actor extends $ObjectTypeDefinition {
        *   display name: 'DeploymentIdentity'
        */
       deploymentIdentity: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisplayName'
-       */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +248,15 @@ export interface Society6Actor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

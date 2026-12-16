@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncKotodamaRegistry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptName: {
+      displayName: 'ConceptName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,12 +41,6 @@ export namespace syncKotodamaRegistry {
       nullable: false;
       type: 'string';
     };
-    entryCount: {
-      displayName: 'EntryCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,17 +53,23 @@ export namespace syncKotodamaRegistry {
       nullable: false;
       type: 'string';
     };
-    isValid: {
-      displayName: 'IsValid';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastSynced: {
-      displayName: 'LastSynced';
+    lastSyncedAt: {
+      displayName: 'LastSyncedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     registryVersion: {
       displayName: 'RegistryVersion';
@@ -65,8 +77,14 @@ export namespace syncKotodamaRegistry {
       nullable: false;
       type: 'string';
     };
-    schemaHash: {
-      displayName: 'SchemaHash';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    syncStatus: {
+      displayName: 'SyncStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +104,34 @@ export namespace syncKotodamaRegistry {
   };
 
   /**
-   * Synchronize the Kotodama S-form registry with the current state of catalogue entries and ladder assessments.
+   * Synchronizes the kotodama registry with the TypeScript kotodama package to ensure concept consistency.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptName: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entryCount: ActionParam.PrimitiveType<'integer'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValid?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastSynced?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly registryVersion: ActionParam.PrimitiveType<'string'>;
 
-    readonly schemaHash: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly syncStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace syncKotodamaRegistry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Synchronize the Kotodama S-form registry with the current state of catalogue entries and ladder assessments.
+     * Synchronizes the kotodama registry with the TypeScript kotodama package to ensure concept consistency.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncKotodamaRegistry.Params,
@@ -132,29 +156,32 @@ export namespace syncKotodamaRegistry {
 }
 
 /**
- * Synchronize the Kotodama S-form registry with the current state of catalogue entries and ladder assessments.
+ * Synchronizes the kotodama registry with the TypeScript kotodama package to ensure concept consistency.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} conceptName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"integer">} entryCount
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isValid]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSynced]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} registryVersion
- * @param {ActionParam.PrimitiveType<"string">} schemaHash
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} syncStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface syncKotodamaRegistry extends ActionDefinition<syncKotodamaRegistry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncKotodamaRegistry';
-    description: 'Synchronize the Kotodama S-form registry with the current state of catalogue entries and ladder assessments.';
+    description: 'Synchronizes the kotodama registry with the TypeScript kotodama package to ensure concept consistency.';
     displayName: 'Sync Kotodama Registry';
     modifiedEntities: {
       KotodamaRegistry: {

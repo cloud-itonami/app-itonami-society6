@@ -18,37 +18,46 @@ import type {
 
 export namespace WellBecomingLadder {
   export type PropertyKeys =
-    | 'axisCount'
-    | 'compositeScore'
+    | 'assessmentDate'
+    | 'axisScores'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'currentLevel'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ladderName'
-    | 'lastAssessed'
+    | 'isPromotable'
+    | 'nextPromotionThreshold'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly assessedAxes: BecomingAxis.ObjectSet;
     readonly catalogueEntries: $SingleLinkAccessor<ServiceCatalogueEntry>;
-    readonly ladder: BecomingAxis.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AxisCount'
+     *   display name: 'AssessmentDate'
      */
-    readonly axisCount: $PropType['integer'] | undefined;
+    readonly assessmentDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompositeScore'
+     *   display name: 'AxisScores'
      */
-    readonly compositeScore: $PropType['double'] | undefined;
+    readonly axisScores: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,7 +69,7 @@ export namespace WellBecomingLadder {
      *
      *   display name: 'CurrentLevel'
      */
-    readonly currentLevel: $PropType['string'] | undefined;
+    readonly currentLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +97,27 @@ export namespace WellBecomingLadder {
     /**
      *   property status: active
      *
-     *   display name: 'LadderName'
+     *   display name: 'IsPromotable'
      */
-    readonly ladderName: $PropType['string'] | undefined;
+    readonly isPromotable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAssessed'
+     *   display name: 'NextPromotionThreshold'
      */
-    readonly lastAssessed: $PropType['timestamp'] | undefined;
+    readonly nextPromotionThreshold: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface WellBecomingLadder extends $ObjectTypeDefinition {
     strictProps: WellBecomingLadder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WellBecomingLadder';
-    description: 'A five-axis well-becoming score ladder that tracks organizational or individual growth through defined dan/kyu levels.';
+    description: 'A five-axis well-becoming scoring ladder used to assess and track organizational or individual growth trajectories within the Society6 framework.';
     displayName: 'Well-Becoming Ladder';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface WellBecomingLadder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      assessedAxes: $ObjectMetadata.Link<BecomingAxis, true>;
       catalogueEntries: $ObjectMetadata.Link<ServiceCatalogueEntry, false>;
-      ladder: $ObjectMetadata.Link<BecomingAxis, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +185,21 @@ export interface WellBecomingLadder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AxisCount'
+       *   display name: 'AssessmentDate'
        */
-      axisCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      assessmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompositeScore'
+       *   display name: 'AxisScores'
        */
-      compositeScore: $PropertyDef<'double', 'nullable', 'single'>;
+      axisScores: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,7 +211,7 @@ export interface WellBecomingLadder extends $ObjectTypeDefinition {
        *
        *   display name: 'CurrentLevel'
        */
-      currentLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      currentLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +239,27 @@ export interface WellBecomingLadder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LadderName'
+       *   display name: 'IsPromotable'
        */
-      ladderName: $PropertyDef<'string', 'nullable', 'single'>;
+      isPromotable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAssessed'
+       *   display name: 'NextPromotionThreshold'
        */
-      lastAssessed: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      nextPromotionThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

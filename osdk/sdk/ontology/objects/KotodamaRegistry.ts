@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceCatalogueEntry } from './ServiceCatalogueEntry.js';
+import type { BecomingAxis } from './BecomingAxis.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,39 @@ import type {
 
 export namespace KotodamaRegistry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'entryCount'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isValid'
-    | 'lastSynced'
+    | 'isActive'
+    | 'lastSyncedAt'
+    | 'ontologyVerificationState'
     | 'registryVersion'
-    | 'schemaHash'
+    | 'repositoryAnchorId'
+    | 'syncStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly registry: ServiceCatalogueEntry.ObjectSet;
+    readonly definedAxes: BecomingAxis.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptName'
+     */
+    readonly conceptName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +71,6 @@ export namespace KotodamaRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'EntryCount'
-     */
-    readonly entryCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,15 +83,21 @@ export namespace KotodamaRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'IsActive'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSynced'
+     *   display name: 'LastSyncedAt'
      */
-    readonly lastSynced: $PropType['timestamp'] | undefined;
+    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +107,15 @@ export namespace KotodamaRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'SchemaHash'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly schemaHash: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SyncStatus'
+     */
+    readonly syncStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface KotodamaRegistry extends $ObjectTypeDefinition {
     strictProps: KotodamaRegistry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotodamaRegistry';
-    description: 'The Kotodama S-form registry that maps COFOG catalogue entries and well-becoming scores to typed ontology objects.';
+    description: 'Central registry of kotodama S-form concepts and their validation state, serving as the authoritative source for domain vocabulary.';
     displayName: 'Kotodama Registry';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface KotodamaRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      registry: $ObjectMetadata.Link<ServiceCatalogueEntry, true>;
+      definedAxes: $ObjectMetadata.Link<BecomingAxis, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptName'
+       */
+      conceptName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +212,6 @@ export interface KotodamaRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryCount'
-       */
-      entryCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,15 +224,21 @@ export interface KotodamaRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'IsActive'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSynced'
+       *   display name: 'LastSyncedAt'
        */
-      lastSynced: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +248,15 @@ export interface KotodamaRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SchemaHash'
+       *   display name: 'RepositoryAnchorId'
        */
-      schemaHash: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SyncStatus'
+       */
+      syncStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishCatalogueEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     catalogueStatus: {
       displayName: 'CatalogueStatus';
       multiplicity: false;
@@ -59,11 +65,23 @@ export namespace publishCatalogueEntry {
       nullable: false;
       type: 'string';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     serviceDescription: {
       displayName: 'ServiceDescription';
@@ -92,9 +110,11 @@ export namespace publishCatalogueEntry {
   };
 
   /**
-   * Transition a draft catalogue entry to published status, making it visible in the Society6 service catalogue.
+   * Transitions a COFOG service catalogue entry from draft or review status to published.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly catalogueStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly cofogCode: ActionParam.PrimitiveType<'string'>;
@@ -111,7 +131,11 @@ export namespace publishCatalogueEntry {
 
     readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly serviceDescription?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -125,7 +149,7 @@ export namespace publishCatalogueEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transition a draft catalogue entry to published status, making it visible in the Society6 service catalogue.
+     * Transitions a COFOG service catalogue entry from draft or review status to published.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishCatalogueEntry.Params,
@@ -140,12 +164,13 @@ export namespace publishCatalogueEntry {
 }
 
 /**
- * Transition a draft catalogue entry to published status, making it visible in the Society6 service catalogue.
+ * Transitions a COFOG service catalogue entry from draft or review status to published.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} [catalogueStatus]
  * @param {ActionParam.PrimitiveType<"string">} cofogCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
@@ -154,7 +179,9 @@ export namespace publishCatalogueEntry {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [serviceDescription]
  * @param {ActionParam.PrimitiveType<"string">} serviceTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +190,7 @@ export namespace publishCatalogueEntry {
 export interface publishCatalogueEntry extends ActionDefinition<publishCatalogueEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishCatalogueEntry';
-    description: 'Transition a draft catalogue entry to published status, making it visible in the Society6 service catalogue.';
+    description: 'Transitions a COFOG service catalogue entry from draft or review status to published.';
     displayName: 'Publish Catalogue Entry';
     modifiedEntities: {
       ServiceCatalogueEntry: {
